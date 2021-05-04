@@ -1,5 +1,3 @@
-# Playground 의 구조
-
 Playground 는 네 가지 객체로 구성됩니다.  
 물리 시뮬레이션을 담당하는 **Simulator**,  
 Scene 안의 요소들을 그리는 **Renderer**,  
