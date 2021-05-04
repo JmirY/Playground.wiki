@@ -1,4 +1,6 @@
+<div align="center">
 <img width="590" alt="simulator" src="https://user-images.githubusercontent.com/17706039/117005727-8e21b880-ad22-11eb-94e1-980e40da75b6.png">
+</div>
 
 ---
 
