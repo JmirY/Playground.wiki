@@ -1,5 +1,7 @@
 <img width="510" alt="playground" src="https://user-images.githubusercontent.com/17706039/116973952-4423dd00-acf8-11eb-889c-886201c99ec1.png">  
 
+---
+
 🙇🏻‍♂️ 안녕하세요.  
 **Playground** 는,  
 한양대학교 ERICA 컴퓨터공학과 졸업 작품으로 출품하기 위해 만들었습니다.  
