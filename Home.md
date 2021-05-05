@@ -12,3 +12,7 @@
 ## 📚 Index  
 
 - [프로그램의 전체 구성](https://github.com/JmirY/Playground/wiki/프로그램의-전체-구성)  
+- 그래픽  
+  - [Renderer 객체 알아보기]()
+- 물리 시뮬레이션  
+  - [Simulator 객체 알아보기]()  
