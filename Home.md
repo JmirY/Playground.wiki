@@ -9,7 +9,7 @@
 한양대학교 ERICA 컴퓨터공학과 졸업 작품으로 출품하기 위해 만들었습니다.  
 이 엔진에 대한 자세한 사항을 이곳에 기록합니다.  
   
-## 📚 모아보기  
+## 📚 모아 보기  
 
 - [프로그램의 전체 구성](https://github.com/JmirY/Playground/wiki/프로그램의-전체-구성)  
 - [Playground 객체 알아보기](https://github.com/JmirY/Playground/wiki/Playground-객체-알아보기)
