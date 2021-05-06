@@ -12,6 +12,7 @@
 ## 📚 Index  
 
 - [프로그램의 전체 구성](https://github.com/JmirY/Playground/wiki/프로그램의-전체-구성)  
+- [Playground 객체 알아보기](https://github.com/JmirY/Playground/wiki/Playground-객체-알아보기)
 - 그래픽  
   - [Renderer 객체 알아보기](https://github.com/JmirY/Playground/wiki/Renderer-객체-알아보기)  
   - [GUI 객체 알아보기](https://github.com/JmirY/Playground/wiki/GUI-객체-알아보기)
