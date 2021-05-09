@@ -44,6 +44,6 @@ void Simulator::simulate(float duration)
 
 다음 글을 통해 위 과정에 대해 자세히 알아보세요.  
 
-- [강체(RigidBody) 모델링하기]()  
+- [강체(RigidBody) 모델링하기](https://github.com/JmirY/Playground/wiki/강체(RigidBody)-모델링-하기)  
 - [객체와 강체 간 충돌 감지하기]()  
 - [충돌 처리하기]()  
