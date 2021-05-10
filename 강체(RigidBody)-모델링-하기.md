@@ -203,3 +203,45 @@ void RigidBody::integrate(float deltaTime)
 ```
 
 ## 3. 위치와 방향 업데이트하기  
+속도와 각속도를 이용해 주어진 시간(*t*)이 흐른 뒤의 위치와 방향을 계산한다.  
+위치를 계산하는 식은 아래와 같다.  
+
+<img width="136" alt="스크린샷 2021-05-10 오후 9 39 00" src="https://user-images.githubusercontent.com/17706039/117660450-2367f580-b1d8-11eb-87a6-a2c51177eec9.png">  
+
+방향을 계산하기 위해 3차원 벡터로 표현된 각속도를 사원수로 변환한다.  
+사원수의 *w* 부분만 0 이고 나머지 원소 *x*, *y*, *z* 는 벡터로부터 그대로 복사하면 된다.  
+
+<img width="343" alt="스크린샷 2021-05-10 오후 9 45 06" src="https://user-images.githubusercontent.com/17706039/117661172-fd8f2080-b1d8-11eb-8139-4e44ff7cbc40.png">
+
+사원수로 변환 후, 아래의 식을 통해 새로운 방향을 계산한다.(변수 아래의 꺽쇠 기호는 그 변수가 사원수임을 의미)  
+
+<img width="136" alt="스크린샷 2021-05-10 오후 9 37 44" src="https://user-images.githubusercontent.com/17706039/117660303-f6b3de00-b1d7-11eb-936f-e9af0be6da3f.png">
+
+```cxx
+struct Quaternion
+{
+  float w, a, b, c;
+  
+  Quaternion rotateByScaledVector(Vector3 vec, float scale)
+  {
+    return *this * Quaternion(0.0f, vec.x * scale, vec.y * scale, vec.z * scale);
+  }
+}
+
+void RigidBody::integrate(float deltaTime)
+{
+  // 가속도 계산
+  Vector3 acc = acceleration;
+  acc += force * inverseMass;
+  // 각가속도 계산
+  Vector3 angularAcc = torque * inverseInertiaTensor;
+
+  // 속도 & 각속도 업데이트
+  velocity += acc * deltaTime;
+  rotation += angularAcc * deltaTime;
+
+  // 위치 & 방향 업데이트
+  position += velocity * deltaTime;
+  orientation += orientation.rotateByScaledVector(rotation, duration / 2.0f);
+}
+```
