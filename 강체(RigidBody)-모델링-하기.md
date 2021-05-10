@@ -3,10 +3,11 @@
 
 ## 질량  
 물체는 질량을 갖는다. 이는 float 자료형으로 나타낸다.  
+보통 질량의 역수를 저장한다. 여러 식에서 질량의 역수가 쓰이기 때문이다.
 ```cxx
 class RigidBody
 {
-  float mass;
+  float inverseMass;
 }
 ```
 
@@ -23,7 +24,7 @@ struct Vector3
 ```cxx
 class RigidBody
 {
-  float mass;
+  float inverseMass;
   Vector3 position;
 }
 ```
@@ -31,11 +32,12 @@ class RigidBody
 ## 속도와 가속도  
 속도는 시간의 변화에 따라 위치를,  
 가속도는 시간의 변화에 따라 속도를 변화시킨다.  
+대개 가속도 속성에는 중력 가속도만을 저장한다.  
 두 속성은 벡터 자료형으로 표현 가능하다.  
 ```cxx
 class RigidBody
 {
-  float mass;
+  float inverseMass;
   Vector3 position;
   Vector3 velocity;
   Vector3 acceleration;
@@ -61,7 +63,7 @@ struct Quaternion
 
 class RigidBody
 {
-  float mass;              // 질량
+  float inverseMass;       // 질량
   Vector3 position;        // 위치
   Vector3 velocity;        // 속도
   Vector3 acceleration;    // 가속도
@@ -70,3 +72,134 @@ class RigidBody
 ```
 
 ## 각속도  
+각속도는 회전축(벡터)과 회전 속력(스칼라)의 곱으로 표현한다.  
+이때 회전축 벡터는 정규화되어야 한다.  
+```cxx
+class RigidBody
+{
+  float inverseMass;       // 질량
+  Vector3 position;        // 위치
+  Vector3 velocity;        // 속도
+  Vector3 acceleration;    // 가속도
+  Quaternion orientation;  // 방향
+  Vector3 rotation;        // 각속도
+}
+```
+
+## 관성 모멘트  
+[관성 모멘트(Moment of inertia)](https://ko.wikipedia.org/wiki/관성_모멘트) 는 물체가 회전 운동을 유지하려는 정도이다.  
+이는 선 운동에서의 질량에 대응되는 물리량이다.  
+물체가 회전 운동할 때, 회전축과 관성 모멘트를 측정하는 기준축에 따라 그 값이 달라진다.  
+그러한 관성 모멘트들을 하나의 자료형으로 표현하기 위해 [관성 모멘트 텐서(moment of inertia tensor)](https://en.wikipedia.org/wiki/Moment_of_inertia#Inertia_tensor) 를 사용한다.  
+
+<img width="185" alt="스크린샷 2021-05-10 오후 2 52 11" src="https://user-images.githubusercontent.com/17706039/117611943-55109a80-b19f-11eb-9322-dae4e7046676.png">
+
+위의 그림이 관성 모멘트 텐서이며
+<img width="48" alt="스크린샷 2021-05-10 오후 2 55 03" src="https://user-images.githubusercontent.com/17706039/117612180-b6d10480-b19f-11eb-80fd-eb123ab9a2e4.png">
+원소의 의미는 '물체가 x축을 기준으로 회전할 때 y축에 대한 관성 모멘트' 이다.  
+관성 모멘트 텐서는 3 X 3 행렬로 표현 가능하다.  
+관성 모멘트 텐서 또한 질량과 같은 이유로 역행렬로 저장한다.  
+
+```cxx
+struct Matrix3
+{
+  // 1행 1열, 1행 2열, 1행 3열, ...
+  // 위 순서대로 원소를 저장
+  float entries[9];
+}
+
+class RigidBody
+{
+  float inverseMass;             // 질량
+  Vector3 position;              // 위치
+  Vector3 velocity;              // 속도
+  Vector3 acceleration;          // 가속도
+  Quaternion orientation;        // 방향
+  Vector3 rotation;              // 각속도
+  Matrix3 inverseInertiaTensor;  // 관성 모멘트
+}
+```
+
+## 힘과 돌림힘(토크)  
+단위 시간당 물체에 적용된 힘과 [돌림힘](https://ko.wikipedia.org/wiki/돌림힘)은 객체의 속성에 축적된다.  
+
+```cxx
+class RigidBody
+{
+  float inverseMass;             // 질량
+  Vector3 position;              // 위치
+  Vector3 velocity;              // 속도
+  Vector3 acceleration;          // 가속도
+  Quaternion orientation;        // 방향
+  Vector3 rotation;              // 각속도
+  Matrix3 inverseInertiaTensor;  // 관성 모멘트
+  Vector3 force;                 // 힘
+  Vector3 torque;                // 돌림힘
+}
+```
+
+## 강체 적분하기  
+운동하는 물체는 시간이 지남에 따라 물리적 상태가 변화한다.  
+이를 수행하는 함수 *integrate()* 을 강체 객체에 정의한다. 
+ 
+```cxx
+class RigidBody
+{
+  float inverseMass;             // 질량
+  Vector3 position;              // 위치
+  Vector3 velocity;              // 속도
+  Vector3 acceleration;          // 가속도
+  Quaternion orientation;        // 방향
+  Vector3 rotation;              // 각속도
+  Matrix3 inverseInertiaTensor;  // 관성 모멘트
+  Vector3 force;                 // 힘
+  Vector3 torque;                // 돌림힘
+
+  void integrate(float deltaTime);
+}
+```
+
+*integrate()* 함수 내에선 아래의 순서로 강체의 상태를 업데이트한다.  
+1. 힘과 돌림힘으로부터 가속도와 각가속도를 계산해낸다.  
+2. 가속도와 각가속도를 이용해 속도과 각속도를 업데이트한다.  
+3. 속도와 각속도를 이용해 위치와 방향을 업데이트한다.  
+
+각 순서에 대해 자세히 알아보자.  
+### 1. 힘과 돌림힘으로부터 가속도와 각가속도 계산하기  
+
+<img width="285" alt="스크린샷 2021-05-10 오후 3 33 57" src="https://user-images.githubusercontent.com/17706039/117615759-25649100-b1a5-11eb-910a-ec18c6f58448.png">  
+
+[뉴턴의 제 2 법칙](https://ko.wikipedia.org/wiki/뉴턴_운동_법칙#제2법칙:_가속도의_법칙)으로부터 가속도와 각가속도를 계산해내는 식을 만들 수 있다.  
+
+```cxx
+void RigidBody::integrate(float deltaTime)
+{
+  // 가속도 계산
+  Vector3 acc = acceleration;
+  acc += force * inverseMass;
+  // 각가속도 계산
+  Vector3 angularAcc = torque * inverseInertiaTensor;
+}
+```
+
+## 2. 속도와 각속도 업데이트하기  
+가속도와 각가속도를 이용해 주어진 시간(*t*)이 흐른 뒤의 속도와 각속도를 계산한다.  
+
+<img width="210" alt="스크린샷 2021-05-10 오후 4 05 01" src="https://user-images.githubusercontent.com/17706039/117618828-7b3b3800-b1a9-11eb-8c63-ab9e7df3f54a.png">
+
+```cxx
+void RigidBody::integrate(float deltaTime)
+{
+  // 가속도 계산
+  Vector3 acc = acceleration;
+  acc += force * inverseMass;
+  // 각가속도 계산
+  Vector3 angularAcc = torque * inverseInertiaTensor;
+
+  // 속도 & 각속도 업데이트
+  velocity += acc * deltaTime;
+  rotation += angularAcc * deltaTime;
+}
+```
+
+## 3. 위치와 방향 업데이트하기  
