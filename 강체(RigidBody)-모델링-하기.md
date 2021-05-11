@@ -172,6 +172,8 @@ class RigidBody
 [뉴턴의 제 2 법칙](https://ko.wikipedia.org/wiki/뉴턴_운동_법칙#제2법칙:_가속도의_법칙)으로부터 가속도와 각가속도를 계산해내는 식을 만들 수 있다.  
 
 ```cxx
+// 일러두기: Vector3, Matrix3, Quaternion 클래스는 연산자 오버로딩이 완료돼 있습니다.
+
 void RigidBody::integrate(float deltaTime)
 {
   // 가속도 계산
@@ -188,6 +190,8 @@ void RigidBody::integrate(float deltaTime)
 <img width="210" alt="스크린샷 2021-05-10 오후 4 05 01" src="https://user-images.githubusercontent.com/17706039/117618828-7b3b3800-b1a9-11eb-8c63-ab9e7df3f54a.png">
 
 ```cxx
+// 일러두기: Vector3, Matrix3, Quaternion 클래스는 연산자 오버로딩이 완료돼 있습니다.
+
 void RigidBody::integrate(float deltaTime)
 {
   // 가속도 계산
@@ -218,6 +222,8 @@ void RigidBody::integrate(float deltaTime)
 <img width="136" alt="스크린샷 2021-05-10 오후 9 37 44" src="https://user-images.githubusercontent.com/17706039/117660303-f6b3de00-b1d7-11eb-936f-e9af0be6da3f.png">
 
 ```cxx
+// 일러두기: Vector3, Matrix3, Quaternion 클래스는 연산자 오버로딩이 완료돼 있습니다.
+
 struct Quaternion
 {
   float w, a, b, c;
