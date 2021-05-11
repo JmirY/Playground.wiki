@@ -1,5 +1,3 @@
-## 충돌 정보 구조체(Contact Manifold)  
-
 CollisionDetector 객체가 충돌을 감지했을 때 충돌 처리를 바로 수행하지 않기 때문에,  
 충돌 처리를 위한 정보를 어딘가에 저장할 필요가 있다.  
 바로 그때 Contact 구조체를 사용한다.  
