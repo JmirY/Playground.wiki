@@ -208,7 +208,7 @@ void RigidBody::integrate(float deltaTime)
 
 ## 3. 위치와 방향 업데이트하기  
 속도와 각속도를 이용해 주어진 시간(*t*)이 흐른 뒤의 위치와 방향을 계산한다.  
-위치를 계산하는 식은 아래와 같다.  
+새로운 위치(*p'*)를 계산하는 식은 아래와 같다.  
 
 <img width="136" alt="스크린샷 2021-05-10 오후 9 39 00" src="https://user-images.githubusercontent.com/17706039/117660450-2367f580-b1d8-11eb-87a6-a2c51177eec9.png">  
 
@@ -220,6 +220,8 @@ void RigidBody::integrate(float deltaTime)
 사원수로 변환 후, 아래의 식을 통해 새로운 방향을 계산한다.(변수 아래의 꺽쇠 기호는 그 변수가 사원수임을 의미)  
 
 <img width="136" alt="스크린샷 2021-05-10 오후 9 37 44" src="https://user-images.githubusercontent.com/17706039/117660303-f6b3de00-b1d7-11eb-936f-e9af0be6da3f.png">
+
+theta 가 방향, omega 가 각속도를 의미한다.  
 
 ```cxx
 // 일러두기: Vector3, Matrix3, Quaternion 클래스는 연산자 오버로딩이 완료돼 있습니다.
