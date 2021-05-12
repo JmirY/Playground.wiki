@@ -11,5 +11,5 @@ Contact 구조체는 다음과 같은 정보를 저장한다.
 - 두 오브젝트가 겹친 정도  
 - 반발 계수와 마찰 계수  
 
-Playground 객체는 메인 루프 중 한 번의 iteration 을 거치며 생성된 모든 Contact 구조체들을 컨테이너에 저장한다.  
+Playground 객체는 메인 루프 중 한 번의 iteration 을 거칠 때마다 생성된 모든 Contact 구조체들을 컨테이너에 저장한다.  
 그리고 이들을 CollisionResolver 객체를 통해 처리한다.  
