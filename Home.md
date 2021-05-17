@@ -24,4 +24,4 @@
   - [강체(RigidBody) 모델링 하기](https://github.com/JmirY/Playground/wiki/강체(RigidBody)-모델링-하기)  
   - [충돌 정보 구조체(Contact Manifold)](https://github.com/JmirY/Playground/wiki/충돌-정보-구조체(Contact-Manifold))  
   - [충돌 검사하기](https://github.com/JmirY/Playground/wiki/충돌-검사하기)  
-  - [충돌 처리하기] (https://github.com/JmirY/Playground/wiki/충돌-처리하기)
+  - [충돌 처리하기](https://github.com/JmirY/Playground/wiki/충돌-처리하기)  
