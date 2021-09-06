@@ -250,6 +250,6 @@ void RigidBody::integrate(float deltaTime)
 
   // 위치 & 방향 업데이트
   position += velocity * deltaTime;
-  orientation += orientation.rotateByScaledVector(rotation, duration / 2.0f);
+  orientation += orientation.rotateByScaledVector(rotation, duration * 0.5f);
 }
 ```
